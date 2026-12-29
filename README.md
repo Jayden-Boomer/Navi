@@ -30,3 +30,10 @@ step through mapped buildings.
 - `styles.css` – styling
 - `script.js` – prototype tabs, journey carousel and document reader
 - `Images/` – logo, storyboard and prototype images
+
+## Interactive demo
+
+The **Live demo** section (`#demo`) embeds the hosted prototype at
+https://jayden-boomer.github.io/Navi-Demo/ in a responsive iframe. The header and
+hero demo links jump to this section; an adjacent link opens the demo in a new
+tab if needed. Demo updates are maintained in the separate `Navi-Demo` repository.
