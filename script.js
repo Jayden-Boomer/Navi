@@ -1,5 +1,58 @@
 'use strict';
 
+// Require an intentional click or keyboard activation before the demo can receive input.
+(() => {
+    const embed = document.getElementById('demo-embed');
+    const frame = document.getElementById('demo-frame');
+    const activate = document.getElementById('demo-activate');
+    const release = document.getElementById('demo-release');
+    const status = document.getElementById('demo-interaction-status');
+    if (!embed || !frame || !activate || !release || !status) return;
+
+    let active = false;
+    function setActive(value) {
+        active = value;
+        embed.classList.toggle('demo-inactive', !active);
+        frame.inert = !active;
+        frame.tabIndex = active ? 0 : -1;
+        if (active) frame.removeAttribute('aria-hidden');
+        else frame.setAttribute('aria-hidden', 'true');
+        activate.hidden = active;
+        release.disabled = !active;
+        status.textContent = active
+            ? 'Demo controls are active. Return to page scrolling when finished.'
+            : 'Page scrolling is active. Click the demo to interact.';
+    }
+
+    activate.addEventListener('click', () => {
+        setActive(true);
+        frame.focus({ preventScroll: true });
+    });
+    release.addEventListener('click', () => {
+        setActive(false);
+        activate.focus({ preventScroll: true });
+    });
+
+    function releaseOutside(event) {
+        if (active && !embed.contains(event.target)) setActive(false);
+    }
+    document.addEventListener('pointerdown', releaseOutside);
+    document.addEventListener('focusin', releaseOutside);
+    document.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse') releaseOutside(event);
+    });
+
+    // Frame events stay in its document; a parent-page scroll should release the demo.
+    document.addEventListener('wheel', () => {
+        if (active) setActive(false);
+    }, { passive: true });
+    document.addEventListener('touchmove', () => {
+        if (active) setActive(false);
+    }, { passive: true });
+
+    setActive(false);
+})();
+
 // Original project data. Image paths are relative to index.html.
 // Drive links live only here; index.html uses data-doc-link / data-doc-preview and script fills them in.
 const NAVI_DRIVE_DOCUMENTS = {

@@ -162,9 +162,23 @@
                     rel="noopener noreferrer">Open demo in a new tab <span aria-hidden="true">↗</span></a>
             </div>
             <a class="demo-skip" href="#journey">Skip the interactive demo and continue to the journey</a>
-            <iframe class="demo-frame" src="https://jayden-boomer.github.io/Navi-Demo/"
-                title="Navi interactive indoor navigation demo" aria-describedby="demo-instructions"
-                loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <div class="demo-embed demo-inactive" id="demo-embed">
+                <div class="demo-interaction-bar">
+                    <p id="demo-interaction-status" role="status">Page scrolling is active. Click the demo to interact.</p>
+                    <button class="text-button" id="demo-release" type="button" aria-controls="demo-frame"
+                        disabled>Return to page scrolling</button>
+                </div>
+                <div class="demo-viewport">
+                    <button class="demo-activate" id="demo-activate" type="button" aria-controls="demo-frame">
+                        <span>Click to interact with the demo</span>
+                    </button>
+                    <iframe class="demo-frame" id="demo-frame" src="https://jayden-boomer.github.io/Navi-Demo/"
+                        title="Navi interactive indoor navigation demo" aria-describedby="demo-instructions"
+                        loading="lazy" allow="autoplay; fullscreen" allowfullscreen inert tabindex="-1"
+                        aria-hidden="true"></iframe>
+                </div>
+            </div>
+            <noscript><p>Use “Open demo in a new tab” above to interact with the demo.</p></noscript>
             <p class="source-caption">This interactive prototype uses fictional locations and simulated inputs to
                 demonstrate the planned experience.</p>
         </section>
