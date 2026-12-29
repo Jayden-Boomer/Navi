@@ -1832,8 +1832,9 @@
             }
         }
 
-/* Lock page scrolling while the expanded document viewer is open. */
-body.reader-open { overflow: hidden; }
+/* Keep the background page still while a viewer is open. */
+body.reader-open,
+body.demo-focus-open { overflow: hidden; }
 
 /* Keep the hosted demo independent while giving its viewport room for the phone and controls. */
 .demo-toolbar {
@@ -1877,6 +1878,25 @@ body.reader-open { overflow: hidden; }
     outline-offset: 5px;
 }
 
+.demo-embed {
+    position: static;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+}
+
+/* Keep the page's position while the same dialog is displayed in the top layer. */
+.demo-focus-open .demo-embed-shell {
+    height: var(--demo-preview-height);
+}
+
 .demo-interaction-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1890,6 +1910,28 @@ body.reader-open { overflow: hidden; }
     margin: 0;
     color: var(--muted);
     font-size: 13px;
+}
+
+.demo-focus-heading h3 {
+    margin: 0 0 4px;
+    color: var(--green);
+    font-size: 18px;
+}
+
+.demo-focus-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.demo-focus-actions .text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    text-decoration: none;
 }
 
 .demo-viewport {
@@ -1928,17 +1970,80 @@ body.reader-open { overflow: hidden; }
     background: var(--wash);
 }
 
+.demo-embed.demo-focused[open] {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: calc(100% - 48px);
+    max-width: 1600px;
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 24px 80px #19392b40;
+    overflow: hidden;
+}
+
+.demo-embed::backdrop {
+    background: rgb(18 43 36 / 40%);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+}
+
+.demo-focused .demo-interaction-bar {
+    flex: none;
+    margin-bottom: 0;
+}
+
+.demo-focused .demo-viewport {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.demo-focused .demo-frame {
+    height: 100%;
+}
+
 @media (max-width: 740px) {
     .top-nav {
         flex-wrap: wrap;
         row-gap: 8px;
     }
+
+    .demo-embed.demo-focused[open] {
+        width: calc(100% - 16px);
+        height: calc(100vh - 16px);
+        height: calc(100dvh - 16px);
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .demo-focused .demo-interaction-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .demo-focused .demo-focus-actions {
+        justify-content: flex-start;
+    }
 }
 
 @media print {
+    .demo-embed-shell,
     .demo-embed,
     .demo-skip {
-        display: none;
+        display: none !important;
+    }
+
+    body.demo-focus-open {
+        overflow: visible;
     }
 
     .demo-toolbar a::after {

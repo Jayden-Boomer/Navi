@@ -1,54 +1,72 @@
 'use strict';
 
-// Require an intentional click or keyboard activation before the demo can receive input.
+// Open the existing demo in a modal without moving or reloading its iframe.
 (() => {
     const embed = document.getElementById('demo-embed');
+    const shell = document.getElementById('demo-embed-shell');
     const frame = document.getElementById('demo-frame');
     const activate = document.getElementById('demo-activate');
     const release = document.getElementById('demo-release');
     const status = document.getElementById('demo-interaction-status');
-    if (!embed || !frame || !activate || !release || !status) return;
+    const openTab = document.getElementById('demo-open-tab');
+    if (!embed || !shell || !frame || !activate || !release || !status || !openTab) return;
 
     let active = false;
     function setActive(value) {
         active = value;
         embed.classList.toggle('demo-inactive', !active);
+        embed.classList.toggle('demo-focused', active);
+        document.body.classList.toggle('demo-focus-open', active);
+        embed.setAttribute('aria-modal', String(active));
         frame.inert = !active;
         frame.tabIndex = active ? 0 : -1;
         if (active) frame.removeAttribute('aria-hidden');
         else frame.setAttribute('aria-hidden', 'true');
         activate.hidden = active;
-        release.disabled = !active;
+        activate.setAttribute('aria-expanded', String(active));
+        release.hidden = !active;
         status.textContent = active
-            ? 'Demo controls are active. Return to page scrolling when finished.'
-            : 'Page scrolling is active. Click the demo to interact.';
+            ? 'Demo focus is open. Exit demo focus to return to the page.'
+            : 'Click the demo to open it in focus mode.';
     }
 
     activate.addEventListener('click', () => {
+        if (active) return;
+        if (typeof embed.showModal !== 'function') {
+            openTab.click();
+            return;
+        }
+        // The preview starts as a non-modal, open dialog in the page.
+        shell.style.setProperty('--demo-preview-height', `${shell.getBoundingClientRect().height}px`);
         setActive(true);
+        embed.close();
+        embed.showModal();
         frame.focus({ preventScroll: true });
     });
-    release.addEventListener('click', () => {
+
+    function exitFocus() {
+        if (!active) return;
+        embed.close();
+        embed.setAttribute('open', '');
         setActive(false);
+        shell.style.removeProperty('--demo-preview-height');
         activate.focus({ preventScroll: true });
-    });
-
-    function releaseOutside(event) {
-        if (active && !embed.contains(event.target)) setActive(false);
     }
-    document.addEventListener('pointerdown', releaseOutside);
-    document.addEventListener('focusin', releaseOutside);
-    document.addEventListener('pointermove', event => {
-        if (event.pointerType === 'mouse') releaseOutside(event);
+    release.addEventListener('click', exitFocus);
+    embed.addEventListener('cancel', event => {
+        event.preventDefault();
+        exitFocus();
     });
-
-    // Frame events stay in its document; a parent-page scroll should release the demo.
-    document.addEventListener('wheel', () => {
-        if (active) setActive(false);
-    }, { passive: true });
-    document.addEventListener('touchmove', () => {
-        if (active) setActive(false);
-    }, { passive: true });
+    embed.addEventListener('close', () => {
+        // Ignore the queued close event used to promote the inline preview.
+        if (active && !embed.open) exitFocus();
+    });
+    embed.addEventListener('click', event => {
+        if (!active || event.target !== embed) return;
+        const rect = embed.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) exitFocus();
+    });
 
     setActive(false);
 })();
