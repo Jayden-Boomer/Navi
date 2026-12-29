@@ -1,15 +1,14 @@
 'use strict';
 
-// Open the existing demo in a modal without moving or reloading its iframe.
+// Launch the live demo from its static preview without moving or reloading the iframe.
 (() => {
     const embed = document.getElementById('demo-embed');
-    const shell = document.getElementById('demo-embed-shell');
     const frame = document.getElementById('demo-frame');
     const activate = document.getElementById('demo-activate');
     const release = document.getElementById('demo-release');
     const status = document.getElementById('demo-interaction-status');
     const openTab = document.getElementById('demo-open-tab');
-    if (!embed || !shell || !frame || !activate || !release || !status || !openTab) return;
+    if (!embed || !frame || !activate || !release || !status || !openTab) return;
 
     let active = false;
     function setActive(value) {
@@ -22,12 +21,10 @@
         frame.tabIndex = active ? 0 : -1;
         if (active) frame.removeAttribute('aria-hidden');
         else frame.setAttribute('aria-hidden', 'true');
-        activate.hidden = active;
         activate.setAttribute('aria-expanded', String(active));
-        release.hidden = !active;
         status.textContent = active
             ? 'Demo focus is open. Exit demo focus to return to the page.'
-            : 'Click the demo to open it in focus mode.';
+            : 'Use Try the Demo! to open the interactive demo.';
     }
 
     activate.addEventListener('click', () => {
@@ -36,10 +33,7 @@
             openTab.click();
             return;
         }
-        // The preview starts as a non-modal, open dialog in the page.
-        shell.style.setProperty('--demo-preview-height', `${shell.getBoundingClientRect().height}px`);
         setActive(true);
-        embed.close();
         embed.showModal();
         frame.focus({ preventScroll: true });
     });
@@ -47,9 +41,7 @@
     function exitFocus() {
         if (!active) return;
         embed.close();
-        embed.setAttribute('open', '');
         setActive(false);
-        shell.style.removeProperty('--demo-preview-height');
         activate.focus({ preventScroll: true });
     }
     release.addEventListener('click', exitFocus);
@@ -58,7 +50,7 @@
         exitFocus();
     });
     embed.addEventListener('close', () => {
-        // Ignore the queued close event used to promote the inline preview.
+        // A close event from a previous session can arrive after a rapid reopen.
         if (active && !embed.open) exitFocus();
     });
     embed.addEventListener('click', event => {
