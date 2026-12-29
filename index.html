@@ -162,9 +162,34 @@
                     rel="noopener noreferrer">Open demo in a new tab <span aria-hidden="true">↗</span></a>
             </div>
             <a class="demo-skip" href="#journey">Skip the interactive demo and continue to the journey</a>
-            <iframe class="demo-frame" src="https://jayden-boomer.github.io/Navi-Demo/"
-                title="Navi interactive indoor navigation demo" aria-describedby="demo-instructions"
-                loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <div class="demo-embed-shell" id="demo-embed-shell">
+                <dialog class="demo-embed demo-inactive" id="demo-embed" open aria-modal="false"
+                    aria-labelledby="demo-focus-title" aria-describedby="demo-interaction-status">
+                    <div class="demo-interaction-bar">
+                        <div class="demo-focus-heading">
+                            <h3 id="demo-focus-title">Navi demo</h3>
+                            <p id="demo-interaction-status" role="status">Click the demo to open it in focus mode.</p>
+                        </div>
+                        <div class="demo-focus-actions">
+                            <a class="text-button" id="demo-open-tab" href="https://jayden-boomer.github.io/Navi-Demo/"
+                                target="_blank" rel="noopener noreferrer">Open in another tab <span aria-hidden="true">↗</span></a>
+                            <button class="text-button" id="demo-release" type="button" aria-controls="demo-embed"
+                                hidden>Exit demo focus</button>
+                        </div>
+                    </div>
+                    <div class="demo-viewport">
+                        <button class="demo-activate" id="demo-activate" type="button" aria-controls="demo-embed"
+                            aria-haspopup="dialog" aria-expanded="false">
+                            <span>Click to focus the demo</span>
+                        </button>
+                        <iframe class="demo-frame" id="demo-frame" src="https://jayden-boomer.github.io/Navi-Demo/"
+                            title="Navi interactive indoor navigation demo" aria-describedby="demo-instructions"
+                            loading="lazy" allow="autoplay; fullscreen" allowfullscreen inert tabindex="-1"
+                            aria-hidden="true"></iframe>
+                    </div>
+                </dialog>
+            </div>
+            <noscript><p>Use “Open demo in a new tab” above to interact with the demo.</p></noscript>
             <p class="source-caption">This interactive prototype uses fictional locations and simulated inputs to
                 demonstrate the planned experience.</p>
         </section>
