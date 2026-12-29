@@ -156,32 +156,38 @@
                 <p>Try the voice-led prototype with a simulated indoor journey, route choices, and recovery scenarios.</p>
             </div>
             <div class="demo-toolbar">
-                <p id="demo-instructions">Select Start Navi, then use the simulated spoken replies. No microphone is
-                    needed. Enable Read aloud in the demo for audible guidance.</p>
+                <p id="demo-instructions">Try a guided indoor trip using simulated spoken replies. No microphone is
+                    needed. Open the demo and enable Read aloud for audible guidance.</p>
                 <a class="text-button" href="https://jayden-boomer.github.io/Navi-Demo/" target="_blank"
                     rel="noopener noreferrer">Open demo in a new tab <span aria-hidden="true">↗</span></a>
             </div>
             <a class="demo-skip" href="#journey">Skip the interactive demo and continue to the journey</a>
             <div class="demo-embed-shell" id="demo-embed-shell">
-                <dialog class="demo-embed demo-inactive" id="demo-embed" open aria-modal="false"
+                <div class="demo-preview" id="demo-preview">
+                    <div class="demo-preview-copy">
+                        <p class="eyebrow">Navi in action</p>
+                        <h3>A clearer way forward.</h3>
+                        <p>Voice-led indoor navigation.</p>
+                    </div>
+                    <img class="demo-preview-image" src="Images/demo-guiding-preview.jpg" width="366" height="759"
+                        alt="Navi giving step-by-step guidance on a trip to the library." loading="lazy">
+                    <button class="demo-activate" id="demo-activate" type="button" aria-controls="demo-embed"
+                        aria-haspopup="dialog" aria-expanded="false"><span>Try the Demo!</span></button>
+                </div>
+                <dialog class="demo-embed demo-inactive" id="demo-embed" aria-modal="false"
                     aria-labelledby="demo-focus-title" aria-describedby="demo-interaction-status">
                     <div class="demo-interaction-bar">
                         <div class="demo-focus-heading">
                             <h3 id="demo-focus-title">Navi demo</h3>
-                            <p id="demo-interaction-status" role="status">Click the demo to open it in focus mode.</p>
+                            <p id="demo-interaction-status" role="status">Demo focus is open. Exit demo focus to return to the page.</p>
                         </div>
                         <div class="demo-focus-actions">
                             <a class="text-button" id="demo-open-tab" href="https://jayden-boomer.github.io/Navi-Demo/"
                                 target="_blank" rel="noopener noreferrer">Open in another tab <span aria-hidden="true">↗</span></a>
-                            <button class="text-button" id="demo-release" type="button" aria-controls="demo-embed"
-                                hidden>Exit demo focus</button>
+                            <button class="text-button" id="demo-release" type="button" aria-controls="demo-embed">Exit demo focus</button>
                         </div>
                     </div>
                     <div class="demo-viewport">
-                        <button class="demo-activate" id="demo-activate" type="button" aria-controls="demo-embed"
-                            aria-haspopup="dialog" aria-expanded="false">
-                            <span>Click to focus the demo</span>
-                        </button>
                         <iframe class="demo-frame" id="demo-frame" src="https://jayden-boomer.github.io/Navi-Demo/"
                             title="Navi interactive indoor navigation demo" aria-describedby="demo-instructions"
                             loading="lazy" allow="autoplay; fullscreen" allowfullscreen inert tabindex="-1"
